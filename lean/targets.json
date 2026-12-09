@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204421-0420-shala-2024-coset-like-lattice-question-7-4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite atomistic lattice that is weakly coset-like but fails to be strongly coset-like? The Lean target states the universal implication that every finite atomistic weakly coset-like lattice is strongly coset-like. A disproof answers the existence question affirmatively.\n\nFor a finite lattice $L$ with distinct bottom and top, write $J$ for the set of its join-irreducible elements and $J_x=\\{j\\in J\\mid j\\le x\\}$. With $\\mu_L$ the Möbius function of the lattice, set\n$$\nP(L,s)=\\sum_{x\\in L\\setminus\\{\\bot\\}}\\mu_L(x,\\top)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb{C}.\n$$\nThe lattice is weakly coset-like if there are a positive integer $N$ and coefficients $a_1,\\ldots,a_N\\in\\mathbb{C}$ such that $P(L,s)=\\sum_{n=1}^N a_n n^{-s}$ for every $s\\in\\mathbb{C}$. It is strongly coset-like if $|J_x|\\mid |J|$ for every $x\\ne\\bot$.",
+          "title": "Shala’s Question 7.4 on weak and strong coset-likeness of atomistic lattices",
+          "value": "The question asks whether cancellation among Möbius coefficients can make the zeta function ordinary in an atomistic lattice whose join-irreducible counts fail the divisibility condition."
+        },
+        "zh": {
+          "statement": "是否存在一个有限原子生成格，具有弱类陪集性却缺乏强类陪集性？Lean 目标断言每个具有弱类陪集性的有限原子生成格都具有强类陪集性。否证该命题即对存在性问题给出肯定回答。\n\n设有限格 $L$ 的最小元与最大元互异，记全体并不可约元为 $J$，令 $J_x=\\{j\\in J\\mid j\\le x\\}$。以 $\\mu_L$ 表示该格的莫比乌斯函数，定义\n$$\nP(L,s)=\\sum_{x\\in L\\setminus\\{\\bot\\}}\\mu_L(x,\\top)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb{C}.\n$$\n若存在正整数 $N$ 及复系数 $a_1,\\ldots,a_N\\in\\mathbb{C}$，使得对所有 $s\\in\\mathbb{C}$ 都有 $P(L,s)=\\sum_{n=1}^N a_n n^{-s}$，则称 $L$ 具有弱类陪集性。若对每个 $x\\ne\\bot$ 都有 $|J_x|\\mid |J|$，则称 $L$ 具有强类陪集性。",
+          "title": "Shala 问题 7.4 中原子生成格的弱类陪集性与强类陪集性",
+          "value": "这个问题检验在并不可约元计数不满足整除条件的原子生成格中，莫比乌斯系数的抵消能否使概率 ζ 函数仍是普通狄利克雷级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Besfort Shala"
+        ],
+        "locator": "arXiv:2112.13766v6, §7, Question 7.4, first sentence, p. 16.",
+        "path": "README.md",
+        "prior_credit": "Besfort Shala posed the question. The cited TrureTuring declaration refutes the universal implication by a twelve-element atomistic lattice, answering the first sentence affirmatively.",
+        "revision": "85d067b8d59587a1d1fb5577b4f14946fbc7f8d5",
+        "sha256": "9e54cd49b99ef88d08376f666ce1da2f98566ca00fa798e4302b0a309f2bf940"
+      },
+      "state": "preparing",
+      "target_digest": "dcbfbbe7e997004154bb739e57ef30b09f7c6faed60ef454b2d647e9665b29f9"
+    }
+  }
 }
