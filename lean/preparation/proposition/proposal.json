@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider finite lattices with $\\bot\\ne\\top$.",
+      "id": "finite-distinct-bounds",
+      "lean_fragment": "  ∀ (L : Type) [Lattice L] [BoundedOrder L] [Fintype L] [DecidableEq L]\n    [DecidableLE L] [LocallyFiniteOrder L],\n    (⊥ : L) ≠ ⊤ → IsAtomistic L →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite lattice $L$ with distinct bottom and top, write $J$ for the set of its join-irreducible elements and $J_x=\\{j\\in J\\mid j\\le x\\}$.",
+      "id": "join-irreducibles",
+      "lean_fragment": "noncomputable def ShalaQuestion74.J (L : Type) [Lattice L] [BoundedOrder L] [Fintype L] :\n    Finset L := by\n  classical exact Finset.univ.filter SupIrred\n\n/-- The join-irreducible elements below x. -/\nnoncomputable def ShalaQuestion74.Jx (x : L) : Finset L := by\n  classical exact (ShalaQuestion74.J L).filter (· ≤ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\mu_L$ the Möbius function of the lattice, set\n$$\nP(L,s)=\\sum_{x\\in L\\setminus\\{\\bot\\}}\\mu_L(x,\\top)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb{C}.\n$$",
+      "id": "probabilistic-zeta",
+      "lean_fragment": "noncomputable def ShalaQuestion74.index (x : L) : ℚ :=\n  ((ShalaQuestion74.J L).card : ℚ) / ((ShalaQuestion74.Jx x).card : ℚ)\n\n/-- The probabilistic zeta function in equation (3.1). -/\nnoncomputable def ShalaQuestion74.P [LocallyFiniteOrder L] (s : ℂ) : ℂ :=\n  ∑ x ∈ Finset.univ.erase (⊥ : L),\n    (IncidenceAlgebra.mu ℤ x (⊤ : L) : ℂ) * ((ShalaQuestion74.index x : ℚ) : ℂ) ^ (-s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Atomistic means every element is a join of atoms.",
+      "id": "atomisticity",
+      "lean_fragment": "    (⊥ : L) ≠ ⊤ → IsAtomistic L →\n      ShalaQuestion74.WeaklyCosetLike (L := L) → ShalaQuestion74.StronglyCosetLike (L := L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lattice is weakly coset-like if there are a positive integer $N$ and coefficients $a_1,\\ldots,a_N\\in\\mathbb{C}$ such that $P(L,s)=\\sum_{n=1}^N a_n n^{-s}$ for every $s\\in\\mathbb{C}$.",
+      "id": "weak-coset-likeness",
+      "lean_fragment": "/-- Weak coset-likeness as in Definition 5.2. -/\ndef ShalaQuestion74.WeaklyCosetLike [LocallyFiniteOrder L] : Prop :=\n  ∃ (N : ℕ) (a : ℕ → ℂ), ∀ s : ℂ,\n    ShalaQuestion74.P (L := L) s = ∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is strongly coset-like if $|J_x|\\mid |J|$ for every $x\\ne\\bot$.",
+      "id": "strong-coset-likeness",
+      "lean_fragment": "/-- Strong coset-likeness as in Definition 5.1. -/\ndef ShalaQuestion74.StronglyCosetLike : Prop :=\n  ∀ x : L, x ≠ ⊥ → (ShalaQuestion74.Jx x).card ∣ (ShalaQuestion74.J L).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite atomistic lattice that is weakly coset-like but fails to be strongly coset-like? The Lean target states the universal implication that every finite atomistic weakly coset-like lattice is strongly coset-like. A disproof answers the existence question affirmatively.",
+      "id": "question-7-4-first-sentence",
+      "lean_fragment": "/-- The universal statement whose negation answers the first sentence of Question 7.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type) [Lattice L] [BoundedOrder L] [Fintype L] [DecidableEq L]\n    [DecidableLE L] [LocallyFiniteOrder L],\n    (⊥ : L) ≠ ⊤ → IsAtomistic L →\n      ShalaQuestion74.WeaklyCosetLike (L := L) → ShalaQuestion74.StronglyCosetLike (L := L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85d067b8d59587a1d1fb5577b4f14946fbc7f8d5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the universal weak-to-strong implication for finite atomistic lattices with distinct bounds. Its negation gives exactly the example requested in the first sentence.",
+      "credit": "Besfort Shala posed Question 7.4 in the cited arXiv:2112.13766v6, §7, p. 16, dated 24 April 2023. The fixed TrureTuring declaration supplies the later twelve-element counterexample for the first sentence.",
+      "motivation": "The question asks whether the cancellation of Möbius coefficients can yield an ordinary Dirichlet series in a finite atomistic lattice whose join-irreducible counts fail divisibility.",
+      "statement": "Does there exist a finite atomistic lattice that is weakly coset-like but fails to be strongly coset-like? The Lean target states the universal implication that every finite atomistic weakly coset-like lattice is strongly coset-like. A disproof answers the existence question affirmatively.\n\nFor a finite lattice $L$ with distinct bottom and top, write $J$ for the set of its join-irreducible elements and $J_x=\\{j\\in J\\mid j\\le x\\}$. With $\\mu_L$ the Möbius function of the lattice, set\n$$\nP(L,s)=\\sum_{x\\in L\\setminus\\{\\bot\\}}\\mu_L(x,\\top)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb{C}.\n$$\nThe lattice is weakly coset-like if there are a positive integer $N$ and coefficients $a_1,\\ldots,a_N\\in\\mathbb{C}$ such that $P(L,s)=\\sum_{n=1}^N a_n n^{-s}$ for every $s\\in\\mathbb{C}$. It is strongly coset-like if $|J_x|\\mid |J|$ for every $x\\ne\\bot$.",
+      "title": "Shala’s Question 7.4 on weak and strong coset-likeness of atomistic lattices"
+    },
+    "zh": {
+      "contribution": "冻结目标把问题 7.4 的首句写成全称蕴含，即有限且上下界互异的原子生成格满足弱类陪集性即满足强类陪集性。否证该命题给出首句询问的存在性。",
+      "credit": "Besfort Shala 在 2023 年 4 月 24 日的 arXiv:2112.13766v6 第 7 节第 16 页提出问题 7.4。固定的 TrureTuring 声明以十二元格否证首句对应的全称命题。",
+      "motivation": "这个问题检验有限原子生成格的并不可约元计数失去整除性时，莫比乌斯系数的抵消能否仍使概率 ζ 函数成为普通狄利克雷级数。",
+      "statement": "是否存在一个有限原子生成格，具有弱类陪集性却缺乏强类陪集性？Lean 目标断言每个具有弱类陪集性的有限原子生成格都具有强类陪集性。否证该命题即对存在性问题给出肯定回答。\n\n设有限格 $L$ 的最小元与最大元互异，记全体并不可约元为 $J$，令 $J_x=\\{j\\in J\\mid j\\le x\\}$。以 $\\mu_L$ 表示该格的莫比乌斯函数，定义\n$$\nP(L,s)=\\sum_{x\\in L\\setminus\\{\\bot\\}}\\mu_L(x,\\top)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb{C}.\n$$\n若存在正整数 $N$ 及复系数 $a_1,\\ldots,a_N\\in\\mathbb{C}$，使得对所有 $s\\in\\mathbb{C}$ 都有 $P(L,s)=\\sum_{n=1}^N a_n n^{-s}$，则称 $L$ 具有弱类陪集性。若对每个 $x\\ne\\bot$ 都有 $|J_x|\\mid |J|$，则称 $L$ 具有强类陪集性。",
+      "title": "Shala 问题 7.4 中原子生成格的弱类陪集性与强类陪集性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204421-0420-shala-2024-coset-like-lattice-question-7-4",
+  "review_scope": {
+    "boundary_cases": "Distinct bounds exclude the singleton under the source convention. The element bottom is excluded from the zeta sum and the divisibility check. The upper endpoint contributes the term with ratio one. A Lean witness with cutoff zero can be padded to cutoff one with zero coefficient.",
+    "correspondence": {
+      "conclusion": "Strong coset-likeness means that the number of join-irreducibles below each nonbottom element divides the total number of join-irreducibles.",
+      "correspondence": "A witness to weak coset-likeness and failure of strong coset-likeness under the standing hypotheses refutes the frozen universal implication. Its classical negation supplies exactly such a witness.",
+      "definitions": "Use the finite lattice convention of §2, the join-irreducible sets and the probabilistic zeta function of §3 and (3.1), and strong and weak coset-likeness in Definitions 5.1 and 5.2.",
+      "hypotheses": "The underlying lattice is finite, its bottom and top are distinct as in §3, and it is atomistic and weakly coset-like when applying the universal implication.",
+      "reviewer": "site-review-RxltZ_2ZgVFkELET5mt9UyUJU-ASZx7PT6SPCjETX5Q",
+      "scope": "The reviewed target covers Question 7.4, sentence one, as posed in arXiv v6. Sentence two asks about the d-divisible partition lattice and has a separate source coordinate.",
+      "source_statement": "Shala, arXiv:2112.13766v6, §7, p. 16, asks in the first sentence of Question 7.4 whether a weakly coset-like atomistic lattice can fail to be strongly coset-like."
+    },
+    "dependencies": "The definitions use finite joins, join-irreducible elements, the Möbius function of the interval ending at top and the complex power of a positive rational base. Finite order structure supplies the decidability and local finiteness instances. TrureTuring is a cited result for the proof, separate from the Mathlib-only target.",
+    "domains": "The carrier is a finite lattice, representable on a small finite type with bounded order. Counts and the finite series cutoff are natural numbers, ratios are rational, and the exponent and Dirichlet coefficient take complex values.",
+    "nonvacuity": "The two-element chain has distinct bounds, is atomistic and has zeta function identically one. It meets the hypothesis with cutoff one and coefficient one, independently of the counterexample.",
+    "preparer": "site-publication-85d067b8d59587a1d1fb5577b4f14946fbc7f8d5",
+    "reviewer": "site-review-RxltZ_2ZgVFkELET5mt9UyUJU-ASZx7PT6SPCjETX5Q",
+    "source_sha256": "9e54cd49b99ef88d08376f666ce1da2f98566ca00fa798e4302b0a309f2bf940",
+    "target_digest": "dcbfbbe7e997004154bb739e57ef30b09f7c6faed60ef454b2d647e9665b29f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Besfort Shala"
+    ],
+    "locator": "arXiv:2112.13766v6, §7, Question 7.4, first sentence, p. 16.",
+    "path": "README.md",
+    "prior_credit": "Besfort Shala posed the question. The cited TrureTuring declaration refutes the universal implication by a twelve-element atomistic lattice, answering the first sentence affirmatively.",
+    "revision": "85d067b8d59587a1d1fb5577b4f14946fbc7f8d5",
+    "sha256": "9e54cd49b99ef88d08376f666ce1da2f98566ca00fa798e4302b0a309f2bf940"
+  },
+  "source_digest": "9e54cd49b99ef88d08376f666ce1da2f98566ca00fa798e4302b0a309f2bf940",
+  "sources": {
+    "README.md": {
+      "sha256": "9e54cd49b99ef88d08376f666ce1da2f98566ca00fa798e4302b0a309f2bf940"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra\nimport Mathlib.Order.Irreducible\nimport Mathlib.Analysis.SpecialFunctions.Pow.Complex\n\nvariable {L : Type} [Lattice L] [BoundedOrder L] [Fintype L] [DecidableEq L] [DecidableLE L]\n\n/-- The join-irreducible elements of the finite lattice. -/\nnoncomputable def ShalaQuestion74.J (L : Type) [Lattice L] [BoundedOrder L] [Fintype L] :\n    Finset L := by\n  classical exact Finset.univ.filter SupIrred\n\n/-- The join-irreducible elements below x. -/\nnoncomputable def ShalaQuestion74.Jx (x : L) : Finset L := by\n  classical exact (ShalaQuestion74.J L).filter (· ≤ x)\n\n/-- The ratio of the total count to the count below x. -/\nnoncomputable def ShalaQuestion74.index (x : L) : ℚ :=\n  ((ShalaQuestion74.J L).card : ℚ) / ((ShalaQuestion74.Jx x).card : ℚ)\n\n/-- The probabilistic zeta function in equation (3.1). -/\nnoncomputable def ShalaQuestion74.P [LocallyFiniteOrder L] (s : ℂ) : ℂ :=\n  ∑ x ∈ Finset.univ.erase (⊥ : L),\n    (IncidenceAlgebra.mu ℤ x (⊤ : L) : ℂ) * ((ShalaQuestion74.index x : ℚ) : ℂ) ^ (-s)\n\n/-- Strong coset-likeness as in Definition 5.1. -/\ndef ShalaQuestion74.StronglyCosetLike : Prop :=\n  ∀ x : L, x ≠ ⊥ → (ShalaQuestion74.Jx x).card ∣ (ShalaQuestion74.J L).card\n\n/-- Weak coset-likeness as in Definition 5.2. -/\ndef ShalaQuestion74.WeaklyCosetLike [LocallyFiniteOrder L] : Prop :=\n  ∃ (N : ℕ) (a : ℕ → ℂ), ∀ s : ℂ,\n    ShalaQuestion74.P (L := L) s = ∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-s)\n\n/-- The universal statement whose negation answers the first sentence of Question 7.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type) [Lattice L] [BoundedOrder L] [Fintype L] [DecidableEq L]\n    [DecidableLE L] [LocallyFiniteOrder L],\n    (⊥ : L) ≠ ⊤ → IsAtomistic L →\n      ShalaQuestion74.WeaklyCosetLike (L := L) → ShalaQuestion74.StronglyCosetLike (L := L)\n",
+    "state": "preparing",
+    "target_digest": "dcbfbbe7e997004154bb739e57ef30b09f7c6faed60ef454b2d647e9665b29f9"
+  },
+  "target_id": "proposition"
+}
