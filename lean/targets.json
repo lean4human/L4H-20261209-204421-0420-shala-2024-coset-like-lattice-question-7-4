@@ -24,6 +24,30 @@
           "value": "这个问题检验在并不可约元计数不满足整除条件的原子生成格中，莫比乌斯系数的抵消能否使概率 ζ 函数仍是普通狄利克雷级数。"
         }
       },
+      "review": {
+        "boundary_cases": "Distinct bounds exclude the singleton under the source convention. The element bottom is excluded from the zeta sum and the divisibility check. The upper endpoint contributes the term with ratio one. A Lean witness with cutoff zero can be padded to cutoff one with zero coefficient.",
+        "correspondence": {
+          "conclusion": "Strong coset-likeness means that the number of join-irreducibles below each nonbottom element divides the total number of join-irreducibles.",
+          "correspondence": "A witness to weak coset-likeness and failure of strong coset-likeness under the standing hypotheses refutes the frozen universal implication. Its classical negation supplies exactly such a witness.",
+          "definitions": "Use the finite lattice convention of §2, the join-irreducible sets and the probabilistic zeta function of §3 and (3.1), and strong and weak coset-likeness in Definitions 5.1 and 5.2.",
+          "hypotheses": "The underlying lattice is finite, its bottom and top are distinct as in §3, and it is atomistic and weakly coset-like when applying the universal implication.",
+          "reviewer": "site-review-RxltZ_2ZgVFkELET5mt9UyUJU-ASZx7PT6SPCjETX5Q",
+          "scope": "The reviewed target covers Question 7.4, sentence one, as posed in arXiv v6. Sentence two asks about the d-divisible partition lattice and has a separate source coordinate.",
+          "source_statement": "Shala, arXiv:2112.13766v6, §7, p. 16, asks in the first sentence of Question 7.4 whether a weakly coset-like atomistic lattice can fail to be strongly coset-like."
+        },
+        "dependencies": "The definitions use finite joins, join-irreducible elements, the Möbius function of the interval ending at top and the complex power of a positive rational base. Finite order structure supplies the decidability and local finiteness instances. TrureTuring is a cited result for the proof, separate from the Mathlib-only target.",
+        "domains": "The carrier is a finite lattice, representable on a small finite type with bounded order. Counts and the finite series cutoff are natural numbers, ratios are rational, and the exponent and Dirichlet coefficient take complex values.",
+        "evidence": {
+          "audit_sha256": "d1e256b66d2e15ec9cacc278ea0a3e5c37c32cb67410e8f5cffa0c0bcabbecc2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0224729a30c038a6a48b96d4de7774c856f6709ce0e6269c75c336f9c9aceb1"
+        },
+        "nonvacuity": "The two-element chain has distinct bounds, is atomistic and has zeta function identically one. It meets the hypothesis with cutoff one and coefficient one, independently of the counterexample.",
+        "preparer": "site-publication-85d067b8d59587a1d1fb5577b4f14946fbc7f8d5",
+        "reviewer": "site-review-RxltZ_2ZgVFkELET5mt9UyUJU-ASZx7PT6SPCjETX5Q",
+        "source_sha256": "9e54cd49b99ef88d08376f666ce1da2f98566ca00fa798e4302b0a309f2bf940",
+        "target_digest": "dcbfbbe7e997004154bb739e57ef30b09f7c6faed60ef454b2d647e9665b29f9"
+      },
       "source": {
         "authors": [
           "Besfort Shala"
@@ -34,7 +58,7 @@
         "revision": "85d067b8d59587a1d1fb5577b4f14946fbc7f8d5",
         "sha256": "9e54cd49b99ef88d08376f666ce1da2f98566ca00fa798e4302b0a309f2bf940"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dcbfbbe7e997004154bb739e57ef30b09f7c6faed60ef454b2d647e9665b29f9"
     }
   }
